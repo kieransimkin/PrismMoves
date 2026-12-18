@@ -1,3 +1,7 @@
+# 0.3.1
+
+Link the package homepage to the dedicated project guide.
+
 # 0.3.0
 
 One reference-free paragraph combining palette, supported appearance, characteristic
