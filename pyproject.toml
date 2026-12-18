@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prismmoves"
-version = "0.3.0"
+version = "0.3.1"
 description = "Visual identity analysis with PixelCue: colour, texture, composition and model evidence in inspectable reports. https://kieransimkin.co.uk/danceflow/"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
@@ -24,7 +24,7 @@ prismmoves = "prismmoves.cli:main"
 prismmoves-preset = "prismmoves.preset_pipeline:main"
 
 [project.urls]
-Homepage = "https://kieransimkin.co.uk/danceflow/"
+Homepage = "https://kieransimkin.co.uk/danceflow/prismmoves/"
 Repository = "https://github.com/kieransimkin/PrismMoves"
 
 [tool.setuptools.packages.find]
