@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import time
 import urllib.error
 
 from . import __version__
@@ -40,9 +41,12 @@ def main(argv=None):
         if not 32 <= args.max_edge <= 2048:
             raise ValueError("--max-edge must be between 32 and 2048")
         backend = PixelCueBackend(args.pixelcue_url)
+        started = time.monotonic()
+        print('PrismMoves: checking PixelCue backend', file=sys.stderr, flush=True)
         identity = backend.identity()
         items = []
         for index, path in enumerate(args.images, 1):
+            print(f'PrismMoves: analysing image {index}/{len(args.images)} ({time.monotonic()-started:.1f}s elapsed)', file=sys.stderr, flush=True)
             item = {"id": f"A{index:02}", "name": path.name, "role": args.role, "lineage": args.lineage}
             try:
                 result = backend.analyse(path.resolve(), models=args.models, model_paths=paths,
@@ -53,6 +57,8 @@ def main(argv=None):
             except (OSError, ValueError, RuntimeError) as exc:
                 item.update(status="unavailable", reason=f"{type(exc).__name__}: {str(exc)[:1200]}")
             items.append(item)
+            print(f'PrismMoves: image {index}/{len(args.images)} {item["status"]} ({time.monotonic()-started:.1f}s elapsed)', file=sys.stderr, flush=True)
+        print('PrismMoves: composing and writing reports', file=sys.stderr, flush=True)
         report = build_report(items, identity)
         args.out.mkdir(parents=True, exist_ok=False)
         text = markdown(report)
