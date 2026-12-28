@@ -115,3 +115,21 @@ def test_unavailable_model_has_nonzero_exit_and_retained_measurements(tmp_path, 
 
 def test_model_paths_must_name_selected_models(tmp_path):
     assert main(["one.png", "--out", str(tmp_path/"unused"), "--model-path", "wrong=path"]) == 1
+
+
+def test_cli_progress_is_visible_before_backend_and_analysis(tmp_path, monkeypatch, capsys):
+    def identity(self):
+        assert 'checking PixelCue backend' in capsys.readouterr().err
+        return {"mode": "fixture"}
+    def analyse(self, *args, **kwargs):
+        captured = capsys.readouterr()
+        assert 'analysing image 1/1' in captured.err
+        assert captured.out == ''
+        return profile()
+    monkeypatch.setattr(PixelCueBackend, "identity", identity)
+    monkeypatch.setattr(PixelCueBackend, "analyse", analyse)
+    assert main(["private.png", "--out", str(tmp_path/"result")]) == 0
+    captured = capsys.readouterr()
+    assert 'image 1/1 completed' in captured.err
+    assert 'composing and writing reports' in captured.err
+    assert 'private.png' not in captured.err

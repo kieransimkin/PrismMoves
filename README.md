@@ -162,3 +162,7 @@ affected tests, while GitHub Actions owns the complete platform matrix.
 This is a command-line environment-isolation contract, so screenshots or video
 would not add reliable evidence. The probe messages, selected test output and
 process exit code are the verification evidence.
+
+### Operation progress
+
+PixelCue backend check, per-image analysis/completion, and report writing now emit immediate stderr progress and elapsed time. A mocked test verifies progress appears before blocking calls and private input names stay out of progress.
